@@ -414,7 +414,7 @@ public class SearchDaoImpl extends AbstractDao implements SearchDao {
                                 : null,
                         EQUALS)
                 .addInConditionValue(PAYMENT_DATA.PARTY_SHOP_ID, commonParams.getShopIds())
-                .addInConditionValue(PAYMENT_DATA.PROVIDER_ID, commonParams.getProviderIds())
+                .addInConditionValue(PAYMENT_DATA.PAYMENT_PROVIDER_ID, commonParams.getProviderIds())
                 .addInConditionValue(PAYMENT_DATA.INVOICE_ID, invoiceIds);
         return paymentParameterSource;
     }
