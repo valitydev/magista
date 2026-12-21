@@ -100,6 +100,20 @@ class PaymentsSearchDaoImplTest {
 
     @Test
     @Sql("classpath:data/sql/search/payment_with_provider_and_terminal_id.sql")
+    void testPaymentSearchByCommonProviderIds() {
+        PaymentSearchQuery searchQuery = buildSearchQuery();
+        searchQuery.getCommonSearchQueryParams().setProviderIds(List.of(111, 115));
+
+        var payments = searchDao.getPayments(searchQuery);
+        assertEquals(1, payments.size());
+        assertEquals(115, payments.getFirst().getProviderId().getId());
+
+        searchQuery.getCommonSearchQueryParams().setProviderIds(List.of(111));
+        Assertions.assertTrue(searchDao.getPayments(searchQuery).isEmpty());
+    }
+
+    @Test
+    @Sql("classpath:data/sql/search/payment_with_provider_and_terminal_id.sql")
     void testPaymentSearchByProviderAndTerminalId() {
 
         PaymentSearchQuery searchQuery = buildSearchQuery();
